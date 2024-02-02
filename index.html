@@ -3,23 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prefetch demo</title>
+    <title>Speculation Rules document source</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
-    <link rel="prefetch" as="document" href="/index-2.html">
-    <link rel="prefetch" as="sript" href="/script-2.js">
   </head>
   <body>
+    <h1>Home</h1>
     <div>
-      <main>        
-      </main>
+      <ul>
+        <li>
+          <a href="/index-2.html">Page 2</a>
+        </li>
+        <li>
+          <a href="/index-3.html">Page 3</a>
+        </li>
+        <li>
+          <a href="/index-4.html">Do not prefetch/prerender</a>
+        </li>
+      </ul>
     </div>
     <script type="speculationrules">
       {
         "prefetch": [
           {
-            "source": "list",
-            "urls": ["/index-4.html", "script-4.js"]
+            "source": "document",
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/index-4.html" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ],
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/index-4.html" } }
+              ]
+            },
+            "eagerness": "conservative"
           }
         ]
       }
